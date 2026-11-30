@@ -17,4 +17,4 @@ These upstream artifacts are vendored for explicit use but are **never** auto-se
 - [autopilot-full](./poteto-mode/playbooks/autopilot-full.md)
 - [principle-never-block-on-the-human](./principle-never-block-on-the-human/SKILL.md)
 
-Each file states that it runs only when Jeffrey invokes it by name in a task. PR handling follows `.cursor/rules/agent-pr-and-safety.mdc`: every PR opens as a draft, agents never mark a PR ready and never merge, named invocation does not change that, and Jeffrey merges.
+Each file states that it runs only when Jeffrey invokes it by name in a task. Merging or marking PRs ready follows `.cursor/rules/agent-pr-and-safety.mdc` (default draft-only; the same named invocations are the sole merge exception).
