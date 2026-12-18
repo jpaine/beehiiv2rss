@@ -1,0 +1,23 @@
+name: pstack vendor check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".cursor/**"
+      - "scripts/check-pstack-vendor.sh"
+      - ".github/workflows/pstack-vendor-check.yml"
+  pull_request:
+    paths:
+      - ".cursor/**"
+      - "scripts/check-pstack-vendor.sh"
+      - ".github/workflows/pstack-vendor-check.yml"
+
+jobs:
+  references:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Opt-in pstack artifacts, router guards, and agent safety rule
+        run: bash scripts/check-pstack-vendor.sh

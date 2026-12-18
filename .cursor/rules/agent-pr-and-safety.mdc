@@ -1,0 +1,17 @@
+---
+description: Agent PR and safety policy for this repository
+alwaysApply: true
+---
+# Agent policy (draft PRs only; humans merge)
+
+Agents working in this repository must follow these rules:
+
+- Open **draft** pull requests only. Never mark a PR ready for review, never merge, and never enable auto-merge. Only Jeffrey marks a PR ready and merges it.
+- **Never merge any pull request.** That covers PRs an agent opened, PRs other agents opened, and PRs opened by humans. Do not land stacks. Jeffrey owns every merge.
+- **Never use `gh pr merge --auto`** or enable GitHub auto-merge or a merge queue. Do not run `gh pr ready` either. Poll the checks yourself and report status instead of merging.
+- **Green CI before handoff.** Report a PR as merge-ready only when every CI check on its **current head SHA** has completed with conclusion **success**, with none pending and none skipped because a required check failed. If the head moved, re-run the checks and re-verify.
+- **No migration paths.** Agents never merge a change to a database migration directory, such as `migrations/` or `drizzle/`, and never merge backfill or live-data script changes. Those PRs stop at draft and wait for Jeffrey.
+- **No block labels.** A PR carrying `hold` or `do-not-merge` stays a draft and waits for Jeffrey.
+- **Exception (Jeffrey opt-in artifacts only).** The opt-in artifacts below carry a named-invocation banner, and their wording is the only thing that relaxes anything here. They run only when Jeffrey explicitly invokes them by name in the same task: the **shipping**, **autonomous-run**, or **autopilot-full** playbook under `poteto-mode/playbooks/`, or the **principle-never-block-on-the-human** skill. Even then, agents stop at merge-ready. Jeffrey merges.
+- No live database writes, no production workflow re-runs, and no destructive production operations unless the operator explicitly requests them in the same message.
+- Babysit and opening-a-pr playbooks in pstack apply this policy: create and update PRs as drafts (`draft: true` on PR tools; `gh pr create --draft` when using GitHub CLI).
